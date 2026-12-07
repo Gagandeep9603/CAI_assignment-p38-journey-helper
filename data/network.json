@@ -1,0 +1,73 @@
+{
+  "city": "Sahyadri City (synthetic demo network)",
+  "notice": "All stops, lines, timetables and fares are synthetic and created for coursework. They do not describe any real transport operator.",
+  "transfer_buffer_min": 4,
+  "stops": [
+    {"id": "AIR", "name": "Airport", "aliases": ["airport", "air port", "terminal"], "step_free": true},
+    {"id": "TEC", "name": "Tech Park", "aliases": ["tech park", "techpark", "it park", "cyber hub"], "step_free": true},
+    {"id": "MAL", "name": "Mall Road", "aliases": ["mall road", "mall"], "step_free": true},
+    {"id": "CEN", "name": "Central Station", "aliases": ["central station", "central", "city centre", "city center"], "step_free": true},
+    {"id": "OLD", "name": "Old Market", "aliases": ["old market", "market"], "step_free": false},
+    {"id": "RIV", "name": "Riverfront", "aliases": ["riverfront", "river front", "riverside"], "step_free": true},
+    {"id": "STA", "name": "Stadium", "aliases": ["stadium"], "step_free": true},
+    {"id": "UNI", "name": "University Gate", "aliases": ["university gate", "university", "uni", "campus"], "step_free": true},
+    {"id": "GRN", "name": "Green Park", "aliases": ["green park"], "step_free": true},
+    {"id": "HOS", "name": "City Hospital", "aliases": ["city hospital", "hospital"], "step_free": true},
+    {"id": "LAK", "name": "Lake View", "aliases": ["lake view", "lakeview", "lake"], "step_free": true},
+    {"id": "HAR", "name": "Harbour", "aliases": ["harbour", "harbor", "port"], "step_free": true},
+    {"id": "BUS", "name": "Bus Terminus", "aliases": ["bus terminus", "bus stand", "bus station"], "step_free": true},
+    {"id": "RLY", "name": "Railway Colony", "aliases": ["railway colony"], "step_free": false},
+    {"id": "HIL", "name": "Hill Top", "aliases": ["hill top", "hilltop"], "step_free": false},
+    {"id": "IND", "name": "Industrial Estate", "aliases": ["industrial estate", "industrial area"], "step_free": true}
+  ],
+  "fares": {
+    "metro": {"base": 10, "per_stop": 2, "max": 40},
+    "bus": {"base": 5, "per_stop": 2, "max": 25}
+  },
+  "lines": [
+    {
+      "id": "RED", "name": "Metro Red Line", "mode": "metro", "aliases": ["red line", "red", "metro red"],
+      "stops": [["AIR", 0], ["TEC", 6], ["MAL", 10], ["CEN", 14], ["OLD", 17], ["RIV", 21], ["STA", 25]],
+      "service": {
+        "weekday":  {"first": "05:30", "last": "23:00", "headway": 8},
+        "saturday": {"first": "06:00", "last": "23:00", "headway": 10},
+        "sunday":   {"first": "07:00", "last": "22:30", "headway": 12}
+      }
+    },
+    {
+      "id": "BLUE", "name": "Metro Blue Line", "mode": "metro", "aliases": ["blue line", "blue", "metro blue"],
+      "stops": [["UNI", 0], ["GRN", 4], ["CEN", 9], ["HOS", 13], ["LAK", 18], ["HAR", 24]],
+      "service": {
+        "weekday":  {"first": "05:45", "last": "23:00", "headway": 7},
+        "saturday": {"first": "06:00", "last": "23:00", "headway": 10},
+        "sunday":   {"first": "07:00", "last": "22:30", "headway": 12}
+      }
+    },
+    {
+      "id": "B10", "name": "Bus 10", "mode": "bus", "aliases": ["bus 10", "route 10", "b10"],
+      "stops": [["BUS", 0], ["OLD", 7], ["HOS", 15], ["RLY", 22], ["HIL", 30]],
+      "service": {
+        "weekday":  {"first": "06:00", "last": "22:00", "headway": 15},
+        "saturday": {"first": "06:30", "last": "22:00", "headway": 20},
+        "sunday":   {"first": "07:00", "last": "21:00", "headway": 30}
+      }
+    },
+    {
+      "id": "B21", "name": "Bus 21", "mode": "bus", "aliases": ["bus 21", "route 21", "b21"],
+      "stops": [["TEC", 0], ["IND", 10], ["RLY", 20], ["LAK", 28]],
+      "service": {
+        "weekday":  {"first": "06:30", "last": "21:30", "headway": 20},
+        "saturday": {"first": "07:00", "last": "21:00", "headway": 30}
+      }
+    },
+    {
+      "id": "B5", "name": "Bus 5", "mode": "bus", "aliases": ["bus 5", "route 5", "b5"],
+      "stops": [["UNI", 0], ["RIV", 9], ["STA", 15], ["BUS", 24]],
+      "service": {
+        "weekday":  {"first": "06:00", "last": "22:30", "headway": 12},
+        "saturday": {"first": "06:30", "last": "22:30", "headway": 15},
+        "sunday":   {"first": "07:00", "last": "21:30", "headway": 20}
+      }
+    }
+  ]
+}
