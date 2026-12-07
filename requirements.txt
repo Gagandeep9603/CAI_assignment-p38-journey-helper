@@ -1,0 +1,6 @@
+# Runtime: the application itself uses only the Python standard library (Python 3.10+).
+# Gemini is called through its REST API with urllib, so no SDK is required.
+#
+# Needed only to regenerate the diagrams and the PDF report:
+reportlab>=4.0
+graphviz>=0.20      # also needs the Graphviz 'dot' binary (brew install graphviz / apt install graphviz)

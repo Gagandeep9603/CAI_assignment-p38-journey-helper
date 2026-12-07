@@ -1,0 +1,290 @@
+{
+  "run": {
+    "executed_at": "2026-12-01T11:55:25",
+    "fixed_clock": "Monday 2026-12-07 08:30",
+    "nlu_engine": "gemini+rules-fallback",
+    "python": "3.12.16"
+  },
+  "use_cases": [
+    {
+      "id": "UC1",
+      "title": "Multi-turn slot filling for a new journey",
+      "goal": "Plan a journey when the user gives the destination first and the origin later",
+      "lessons": "L1-L3, L4, L5",
+      "turns": [
+        {
+          "session": "A",
+          "user": "I need to get to City Hospital",
+          "bot": "Where are you starting from?",
+          "intent": "plan_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=City Hospital)"
+          ],
+          "memory": [],
+          "latency_ms": 995.4
+        },
+        {
+          "session": "A",
+          "user": "Airport",
+          "bot": "Journeys from Airport to City Hospital on Monday 07 Dec, leaving after 08:30 (fastest first):\nOption 1: 08:34 -> 09:00 (26 min, 1 change, Rs 28)\n  - 08:34 Metro Red Line from Airport towards Stadium, 3 stops -> Central Station (08:48)\n  - change, 08:56 Metro Blue Line from Central Station towards Harbour, 1 stop -> City Hospital (09:00)\nOption 2: 08:34 -> 09:15 (41 min, 1 change, Rs 25)\n  - 08:34 Metro Red Line from Airport towards Stadium, 4 stops -> Old Market (08:51)\n  - change, 09:07 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (09:15)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.\nNote: timetables and fares are synthetic demo data for Sahyadri City.",
+          "intent": "modify_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=Airport)",
+            "plan_journey(origin_id=AIR, destination_id=HOS, date=2026-12-07, time=08:30, time_type=depart, preference=fastest, modes=['bus', 'metro'], accessible=False)"
+          ],
+          "memory": [
+            "modified the current trip using conversation state"
+          ],
+          "latency_ms": 1170.2
+        }
+      ]
+    },
+    {
+      "id": "UC2",
+      "title": "Changing the plan using conversation context",
+      "goal": "Re-plan the same trip for a new time, day and preference without repeating stops",
+      "lessons": "L5, L4",
+      "turns": [
+        {
+          "session": "A",
+          "user": "From Airport to City Hospital",
+          "bot": "Journeys from Airport to City Hospital on Monday 07 Dec, leaving after 08:30 (fastest first):\nOption 1: 08:34 -> 09:00 (26 min, 1 change, Rs 28)\n  - 08:34 Metro Red Line from Airport towards Stadium, 3 stops -> Central Station (08:48)\n  - change, 08:56 Metro Blue Line from Central Station towards Harbour, 1 stop -> City Hospital (09:00)\nOption 2: 08:34 -> 09:15 (41 min, 1 change, Rs 25)\n  - 08:34 Metro Red Line from Airport towards Stadium, 4 stops -> Old Market (08:51)\n  - change, 09:07 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (09:15)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.\nNote: timetables and fares are synthetic demo data for Sahyadri City.",
+          "intent": "plan_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=Airport)",
+            "resolve_stop(query=City Hospital)",
+            "plan_journey(origin_id=AIR, destination_id=HOS, date=2026-12-07, time=08:30, time_type=depart, preference=fastest, modes=['bus', 'metro'], accessible=False)"
+          ],
+          "memory": [],
+          "latency_ms": 815.2
+        },
+        {
+          "session": "A",
+          "user": "what about if I leave at 6 pm?",
+          "bot": "Journeys from Airport to City Hospital on Monday 07 Dec, leaving after 18:00 (fastest first):\nOption 1: 18:02 -> 18:27 (25 min, 1 change, Rs 28)\n  - 18:02 Metro Red Line from Airport towards Stadium, 3 stops -> Central Station (18:16)\n  - change, 18:23 Metro Blue Line from Central Station towards Harbour, 1 stop -> City Hospital (18:27)\nOption 2: 18:02 -> 18:45 (43 min, 1 change, Rs 25)\n  - 18:02 Metro Red Line from Airport towards Stadium, 4 stops -> Old Market (18:19)\n  - change, 18:37 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (18:45)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.",
+          "intent": "modify_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "plan_journey(origin_id=AIR, destination_id=HOS, date=2026-12-07, time=18:00, time_type=depart, preference=fastest, modes=['bus', 'metro'], accessible=False)"
+          ],
+          "memory": [
+            "modified the current trip using conversation state"
+          ],
+          "latency_ms": 1037.8
+        },
+        {
+          "session": "A",
+          "user": "and on Sunday?",
+          "bot": "Journeys from Airport to City Hospital on Sunday 13 Dec, leaving after 18:00 (fastest first):\nOption 1: 18:00 -> 18:25 (25 min, 1 change, Rs 28)\n  - 18:00 Metro Red Line from Airport towards Stadium, 3 stops -> Central Station (18:14)\n  - change, 18:21 Metro Blue Line from Central Station towards Harbour, 1 stop -> City Hospital (18:25)\nOption 2: 18:00 -> 18:45 (45 min, 1 change, Rs 25)\n  - 18:00 Metro Red Line from Airport towards Stadium, 4 stops -> Old Market (18:17)\n  - change, 18:37 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (18:45)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.",
+          "intent": "modify_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "plan_journey(origin_id=AIR, destination_id=HOS, date=2026-12-13, time=18:00, time_type=depart, preference=fastest, modes=['bus', 'metro'], accessible=False)"
+          ],
+          "memory": [
+            "modified the current trip using conversation state"
+          ],
+          "latency_ms": 1001.9
+        },
+        {
+          "session": "A",
+          "user": "fewest changes please",
+          "bot": "Journeys from Airport to City Hospital on Sunday 13 Dec, leaving after 18:00 (fewest changes first):\nOption 1: 18:00 -> 18:25 (25 min, 1 change, Rs 28)\n  - 18:00 Metro Red Line from Airport towards Stadium, 3 stops -> Central Station (18:14)\n  - change, 18:21 Metro Blue Line from Central Station towards Harbour, 1 stop -> City Hospital (18:25)\nOption 2: 18:00 -> 18:45 (45 min, 1 change, Rs 25)\n  - 18:00 Metro Red Line from Airport towards Stadium, 4 stops -> Old Market (18:17)\n  - change, 18:37 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (18:45)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.",
+          "intent": "modify_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "plan_journey(origin_id=AIR, destination_id=HOS, date=2026-12-13, time=18:00, time_type=depart, preference=fewest_transfers, modes=['bus', 'metro'], accessible=False)"
+          ],
+          "memory": [
+            "modified the current trip using conversation state"
+          ],
+          "latency_ms": 1190.0
+        },
+        {
+          "session": "A",
+          "user": "option 1",
+          "bot": "Option 1 step by step:\n  18:00  Board Metro Red Line at Airport (towards Stadium).\n  18:14  Get off at Central Station after 3 stops. Fare Rs 16.\n  Walk to the Metro Blue Line platform at Central Station (allow a few minutes).\n  18:21  Board Metro Blue Line at Central Station (towards Harbour).\n  18:25  Get off at City Hospital after 1 stop. Fare Rs 12.\nTotal: 25 min, Rs 28.",
+          "intent": "select_option",
+          "nlu_source": "gemini",
+          "tools": [],
+          "memory": [],
+          "latency_ms": 1437.7
+        }
+      ]
+    },
+    {
+      "id": "UC3",
+      "title": "Next departures with follow-up questions",
+      "goal": "List upcoming departures, continue the list and filter by line",
+      "lessons": "L4, L5",
+      "turns": [
+        {
+          "session": "A",
+          "user": "When is the next metro from Central Station?",
+          "bot": "Next departures (metro) from Central Station after 08:30 on Monday 07 Dec:\n  - 08:32  Metro Red Line towards Stadium\n  - 08:34  Metro Blue Line towards University Gate\n  - 08:35  Metro Blue Line towards Harbour\nSay 'after that?' for later departures.\nNote: timetables and fares are synthetic demo data for Sahyadri City.",
+          "intent": "next_departures",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=Central Station)",
+            "next_departures(stop_id=CEN, date=2026-12-07, time=08:30, mode=metro, count=3)"
+          ],
+          "memory": [],
+          "latency_ms": 994.8
+        },
+        {
+          "session": "A",
+          "user": "after that?",
+          "bot": "Next departures (metro) from Central Station after 08:36 on Monday 07 Dec:\n  - 08:37  Metro Red Line towards Airport\n  - 08:40  Metro Red Line towards Stadium\n  - 08:41  Metro Blue Line towards University Gate\nSay 'after that?' for later departures.",
+          "intent": "next_departures",
+          "nlu_source": "gemini",
+          "tools": [
+            "next_departures(stop_id=CEN, date=2026-12-07, time=08:36, mode=metro, count=3)"
+          ],
+          "memory": [
+            "continued departures list for Central Station after 08:35"
+          ],
+          "latency_ms": 843.0
+        },
+        {
+          "session": "A",
+          "user": "only blue line",
+          "bot": "Next departures (Metro Blue Line) from Central Station after 08:42 on Monday 07 Dec:\n  - 08:42  Metro Blue Line towards Harbour\n  - 08:48  Metro Blue Line towards University Gate\n  - 08:49  Metro Blue Line towards Harbour\nSay 'after that?' for later departures.",
+          "intent": "next_departures",
+          "nlu_source": "gemini",
+          "tools": [
+            "next_departures(stop_id=CEN, date=2026-12-07, time=08:42, line_id=BLUE, count=3)"
+          ],
+          "memory": [
+            "continued departures list for Central Station after 08:41"
+          ],
+          "latency_ms": 988.6
+        }
+      ]
+    },
+    {
+      "id": "UC4",
+      "title": "Long-term memory across sessions",
+      "goal": "Save home and an accessibility need, then reuse them in a later session",
+      "lessons": "L5",
+      "turns": [
+        {
+          "session": "A",
+          "user": "save Green Park as my home",
+          "bot": "Saved Green Park as your home. Next time you can just say 'take me home' or 'from home'.",
+          "intent": "save_place",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=Green Park)"
+          ],
+          "memory": [
+            "saved place home = Green Park"
+          ],
+          "latency_ms": 851.5
+        },
+        {
+          "session": "A",
+          "user": "I use a wheelchair, always step-free please",
+          "bot": "Got it - from now on I'll only suggest step-free routes.",
+          "intent": "set_preference",
+          "nlu_source": "gemini",
+          "tools": [],
+          "memory": [
+            "saved standing preferences {'accessible': True}"
+          ],
+          "latency_ms": 999.1
+        },
+        {
+          "session": "B",
+          "user": "hello",
+          "bot": "Welcome back! Your saved places are home (Green Park). Where would you like to go?",
+          "intent": "greeting",
+          "nlu_source": "gemini",
+          "tools": [],
+          "memory": [
+            "greeted returning user with saved places"
+          ],
+          "latency_ms": 907.9
+        },
+        {
+          "session": "B",
+          "user": "take me to Tech Park",
+          "bot": "Journeys from Green Park to Tech Park on Monday 07 Dec, leaving after 08:30 (fastest first):\n(using your saved step-free preference)\nOption 1: 08:30 -> 08:53 (23 min, 1 change, Rs 26)\n  - 08:30 Metro Blue Line from Green Park towards Harbour, 1 stop -> Central Station (08:35)\n  - change, 08:45 Metro Red Line from Central Station towards Airport, 2 stops -> Tech Park (08:53)\nOption 2: 08:32 -> 09:17 (45 min, 2 changes, Rs 37)\n  - 08:32 Metro Blue Line from Green Park towards University Gate, 1 stop -> University Gate (08:36)\n  - change, 08:48 Bus 5 from University Gate towards Bus Terminus, 1 stop -> Riverfront (08:57)\n  - change, 09:02 Metro Red Line from Riverfront towards Airport, 4 stops -> Tech Park (09:17)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.\nNote: timetables and fares are synthetic demo data for Sahyadri City.",
+          "intent": "plan_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=Tech Park)",
+            "plan_journey(origin_id=GRN, destination_id=TEC, date=2026-12-07, time=08:30, time_type=depart, preference=fastest, modes=['bus', 'metro'], accessible=True)"
+          ],
+          "memory": [
+            "used saved place home = Green Park",
+            "using your saved step-free preference"
+          ],
+          "latency_ms": 1170.8
+        },
+        {
+          "session": "B",
+          "user": "from home",
+          "bot": "Journeys from Green Park to Tech Park on Monday 07 Dec, leaving after 08:30 (fastest first):\n(using your saved step-free preference)\nOption 1: 08:30 -> 08:53 (23 min, 1 change, Rs 26)\n  - 08:30 Metro Blue Line from Green Park towards Harbour, 1 stop -> Central Station (08:35)\n  - change, 08:45 Metro Red Line from Central Station towards Airport, 2 stops -> Tech Park (08:53)\nOption 2: 08:32 -> 09:17 (45 min, 2 changes, Rs 37)\n  - 08:32 Metro Blue Line from Green Park towards University Gate, 1 stop -> University Gate (08:36)\n  - change, 08:48 Bus 5 from University Gate towards Bus Terminus, 1 stop -> Riverfront (08:57)\n  - change, 09:02 Metro Red Line from Riverfront towards Airport, 4 stops -> Tech Park (09:17)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.",
+          "intent": "modify_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "plan_journey(origin_id=GRN, destination_id=TEC, date=2026-12-07, time=08:30, time_type=depart, preference=fastest, modes=['bus', 'metro'], accessible=True)"
+          ],
+          "memory": [
+            "modified the current trip using conversation state",
+            "used saved place home = Green Park",
+            "using your saved step-free preference"
+          ],
+          "latency_ms": 818.9
+        },
+        {
+          "session": "B",
+          "user": "what do you remember about me?",
+          "bot": "Here's what I remember about you:\n- Saved places: home = Green Park\n- Standing preferences: step-free routes only\n- Last planned trip: Green Park to Tech Park (2 trip(s) planned so far)",
+          "intent": "recall_memory",
+          "nlu_source": "gemini",
+          "tools": [],
+          "memory": [
+            "read long-term profile and trip history"
+          ],
+          "latency_ms": 1025.9
+        }
+      ]
+    },
+    {
+      "id": "UC5",
+      "title": "Arrive-by planning with a mode constraint",
+      "goal": "Find the latest metro-only journey that arrives before a deadline tomorrow",
+      "lessons": "L4",
+      "turns": [
+        {
+          "session": "A",
+          "user": "I must reach Airport by 9:30 am tomorrow from University Gate, metro only",
+          "bot": "Journeys from University Gate to Airport on Tuesday 08 Dec, arriving by 09:30 (fastest first):\nOption 1: 08:54 -> 09:23 (29 min, 1 change, Rs 30)\n  - 08:54 Metro Blue Line from University Gate towards Harbour, 2 stops -> Central Station (09:03)\n  - change, 09:09 Metro Red Line from Central Station towards Airport, 3 stops -> Airport (09:23)\nSay 'option 1' for step-by-step details, or change the time, day, mode or preference.\nNote: timetables and fares are synthetic demo data for Sahyadri City.",
+          "intent": "plan_trip",
+          "nlu_source": "gemini",
+          "tools": [
+            "resolve_stop(query=University Gate)",
+            "resolve_stop(query=Airport)",
+            "plan_journey(origin_id=UNI, destination_id=AIR, date=2026-12-08, time=09:30, time_type=arrive, preference=fastest, modes=['metro'], accessible=False)"
+          ],
+          "memory": [],
+          "latency_ms": 993.0
+        },
+        {
+          "session": "A",
+          "user": "option 1",
+          "bot": "Option 1 step by step:\n  08:54  Board Metro Blue Line at University Gate (towards Harbour).\n  09:03  Get off at Central Station after 2 stops. Fare Rs 14.\n  Walk to the Metro Red Line platform at Central Station (allow a few minutes).\n  09:09  Board Metro Red Line at Central Station (towards Airport).\n  09:23  Get off at Airport after 3 stops. Fare Rs 16.\nTotal: 29 min, Rs 30.",
+          "intent": "select_option",
+          "nlu_source": "gemini",
+          "tools": [],
+          "memory": [],
+          "latency_ms": 1134.3
+        }
+      ]
+    }
+  ]
+}

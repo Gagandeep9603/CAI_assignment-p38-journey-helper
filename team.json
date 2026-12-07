@@ -1,0 +1,52 @@
+{
+  "group_id": "98",
+  "github_url": "https://github.com/<your-org>/<repo>  (tag: assignment-1)",
+  "stream_url": "[Microsoft Stream link]",
+  "coordinator": "Member 1",
+  "members": [
+    {
+      "name": "Banisetti Venkata Durga Prasad",
+      "bits_id": "2025AA05162",
+      "role": "Dialogue orchestrator, decision policy, response control and output validation (L1-L3)",
+      "files": "src/transit_helper/dialogue/ (orchestrator.py, policy.py, responses.py, validator.py), tests/test_dialogue.py",
+      "commits": "5b4c399",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "Agent loop walkthrough; UC1 slot filling; NT3 out-of-scope",
+      "challenge": "[one technical challenge you resolved]",
+      "review": "Reviews Member 2 (NLU contract)"
+    },
+    {
+      "name": "Rishikesh K Nair",
+      "bits_id": "2025AB05131",
+      "role": "Input preprocessing and NLU: Gemini integration, rule-based fallback, schema validation, time/date parsing",
+      "files": "src/transit_helper/preprocessing.py, src/transit_helper/nlu/ (gemini.py, rules.py, router.py, schema.py, timeparse.py), tests/test_nlu.py",
+      "commits": "[commit ids]",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "Gemini JSON output vs rules; NT4 invalid input; NT6 fallback",
+      "challenge": "[one technical challenge you resolved]",
+      "review": "Reviews Member 3 (tool argument schemas)"
+    },
+    {
+      "name": "Gagandeep Singh Bhatia",
+      "bits_id": "2025AA05067",
+      "role": "Transit data, journey planner and validated tool registry (L4)",
+      "files": "data/network.json, src/transit_helper/transit/ (network.py, planner.py, tools.py), tests/test_tools_planner.py",
+      "commits": "1c86c96",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "Tool registry + planner; UC5 arrive-by; NT1/NT2 tool failure paths",
+      "challenge": "[one technical challenge you resolved]",
+      "review": "Reviews Member 4 (memory schema)"
+    },
+    {
+      "name": "Manduru Sujitha Sree",
+      "bits_id": "2025AA05277",
+      "role": "Memory (L5): session state, user profile, trip history; CLI and web interface; evidence runner",
+      "files": "src/transit_helper/memory/ (state.py, store.py), src/transit_helper/cli.py, server.py, web/index.html, scripts/run_evidence.py, tests/test_memory.py",
+      "commits": "[commit ids]",
+      "timestamp": "[mm:ss-mm:ss]",
+      "demo": "UC4 memory across sessions; UC2/UC3 context; web UI debug panel",
+      "challenge": "[one technical challenge you resolved]",
+      "review": "Reviews Member 1 (state updates in the policy)"
+    }
+  ]
+}
