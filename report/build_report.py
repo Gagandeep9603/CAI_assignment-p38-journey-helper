@@ -645,9 +645,6 @@ def section_ai(story):
              "repository, the PDF was regenerated and visually inspected, and the team retains final review and "
              "approval responsibility"]]
     story.append(table(rows, [0.16, 0.22, 0.28, 0.34]))
-    story.append(P("<b>Representative request for this report review.</b> Review the report against the assignment "
-                   "brief and current repository, prepare the content as a local PDF, and leave the Microsoft Stream "
-                   "recording link for the team to add after upload."))
 
 
 def main():
