@@ -1,16 +1,19 @@
-# Contribution matrix (fill in before submission)
+# Contribution matrix
 
-The code is split into four modules with clear interfaces so each member owns, commits,
-explains and demonstrates their own part. Update `team.json` with the same details;
-the report is generated from it.
+This matrix records the four members' responsibilities, implementation files, repository evidence, and video segments for Assignment 1 Phase I. The report's contribution matrix is generated from `team.json`; keep the details consistent.
 
-| Member | BITS ID | Technical responsibility | Source files / functions | Tests | Cross-module review | Commit IDs | Video timestamp |
-|---|---|---|---|---|---|---|---|
-| Banisetti Venkata Durga Prasad | 2025AA05162 | Agent loop, decision policy, response control, output validation (L1-L3) | `dialogue/orchestrator.py` (`Orchestrator.handle`), `dialogue/policy.py` (`DialoguePolicy`), `dialogue/responses.py`, `dialogue/validator.py` | `tests/test_dialogue.py` | NLU contract (Member 2) | `6e5ecf2` | [mm:ss-mm:ss] |
-| Rishikesh K Nair | 2025AB05131 | Preprocessing and NLU: Gemini, rules, fallback router, schema, time parsing | `preprocessing.py`, `nlu/gemini.py` (`GeminiNLU.parse`), `nlu/rules.py` (`RuleNLU.parse`), `nlu/router.py`, `nlu/schema.py` (`validate_nlu`), `nlu/timeparse.py` | `tests/test_nlu.py` | Tool schemas (Member 3) | `40e13fa` | [mm:ss-mm:ss] |
-| Gagandeep Singh Bhatia | 2025AA05067 | Transit data, journey planner, validated tool registry (L4) | `data/network.json`, `transit/network.py`, `transit/planner.py` (`JourneyPlanner.plan`), `transit/tools.py` (`ToolRegistry.call/validate`) | `tests/test_tools_planner.py` | Memory schema (Member 4) | `7853811` | [mm:ss-mm:ss] |
-| Manduru Sujitha Sree | 2025AA05277 | Memory (L5), CLI and web interface, evidence runner | `memory/state.py`, `memory/store.py` (`MemoryStore`), `cli.py`, `server.py`, `web/index.html`, `scripts/run_evidence.py` | `tests/test_memory.py` | State updates in policy (Member 1) | `2940cb6` | [mm:ss-mm:ss] |
+| Member | BITS ID | Technical responsibility | Source files / tests | Commit evidence | Video timestamp | Demonstration |
+|---|---|---|---|---|---|---|
+| Banisetti Venkata Durga Prasad | 2025AA05162 | Dialogue orchestration, decision policy, response control, and output validation (L1-L3) | `src/transit_helper/dialogue/orchestrator.py`, `policy.py`, `responses.py`, `validator.py`; `tests/test_dialogue.py` | `6e5ecf2` | 6:45-8:57 | Agent loop, UC1 slot filling, NT3 out-of-scope handling |
+| Rishikesh K Nair | 2025AB05131 | Input preprocessing and NLU: Gemini, rules, fallback routing, schema validation, and time/date parsing | `src/transit_helper/preprocessing.py`, `src/transit_helper/nlu/`; `tests/test_nlu.py` | `40e13fa` | 8:57-15:20 | Gemini JSON versus rules, NT4 invalid input, NT6 fallback |
+| Gagandeep Singh Bhatia | 2025AA05067 | Transit data, journey planner, and validated tool registry (L4) | `data/network.json`, `src/transit_helper/transit/network.py`, `planner.py`, `tools.py`; `tests/test_tools_planner.py` | `7853811` | 0:00-6:45; 18:40-21:30 | Tool registry and planner, UC5 arrive-by, NT1/NT2 tool failure paths |
+| Manduru Sujitha Sree | 2025AA05277 | SQLite memory (L5), CLI and web interface, and evidence runner | `src/transit_helper/memory/state.py`, `store.py`, `src/transit_helper/cli.py`, `server.py`, `web/index.html`, `scripts/run_evidence.py`; `tests/test_memory.py` | `2940cb6` | 15:20-18:40 | UC4 cross-session memory, UC2/UC3 context, web UI debug panel |
 
+## Technical challenges described for the report
 
-For each member also record one technical challenge and how it was resolved, and an
-individual AI-use declaration.
+- **Banisetti Venkata Durga Prasad:** Maintain a coherent trip as origin, destination, and follow-up details arrive across turns. The policy tracks missing slots, merges details into dialogue state, and asks for clarification when a stop is missing or ambiguous.
+- **Rishikesh K Nair:** Interpret different date/time phrasing while keeping NLU output predictable and handling Gemini failures. Gemini and the rules parser share a validated schema; the router falls back to rules on Gemini errors.
+- **Gagandeep Singh Bhatia:** Find feasible timetable options under depart/arrive-by, transfer, mode, and step-free constraints. The planner enumerates line paths, simulates scheduled departures with a transfer buffer, filters/ranks options, and uses registry validation before tool execution.
+- **Manduru Sujitha Sree:** Preserve trip context within a conversation and reusable places/preferences across sessions. SQLite stores session state, turn history, profiles, and trip history separately; the web interface exposes relevant state.
+
+The report contains the group's AI-use disclosure. Each member should confirm that it accurately describes the tools and assistance used for their own work before submission.

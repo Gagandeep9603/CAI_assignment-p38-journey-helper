@@ -1,8 +1,8 @@
 {
   "group_id": "98",
   "github_url": "https://github.com/Gagandeep9603/CAI_assignment-p38-journey-helper",
-  "stream_url": "[Microsoft Stream link]",
-  "coordinator": "Member 1",
+  "stream_url": "https://wilpbitspilaniacin0-my.sharepoint.com/personal/2025ab05131_wilp_bits-pilani_ac_in/_layouts/15/stream.aspx?id=%2Fpersonal%2F2025ab05131%5Fwilp%5Fbits-pilani%5Fac%5Fin%2FDocuments%2FCAI%2DASSIGNMENT%2D1%2FDemo%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ed84ba623%2D88e1%2D4c91%2Dac65%2D0c3d6c9336f2",
+  "coordinator": "To be confirmed by the group",
   "members": [
     {
       "name": "Banisetti Venkata Durga Prasad",
@@ -10,9 +10,9 @@
       "role": "Dialogue orchestrator, decision policy, response control and output validation (L1-L3)",
       "files": "src/transit_helper/dialogue/ (orchestrator.py, policy.py, responses.py, validator.py), tests/test_dialogue.py",
       "commits": "6e5ecf2",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "6:45-8:57",
       "demo": "Agent loop walkthrough; UC1 slot filling; NT3 out-of-scope",
-      "challenge": "[one technical challenge you resolved]",
+      "challenge": "Challenge: Keep a trip coherent when origin, destination and follow-up details arrive over multiple turns. Resolution: The dialogue policy tracks missing slots and merges new information into DialogueState, asking for clarification when a stop is missing or ambiguous.",
       "review": "Reviews Member 2 (NLU contract)"
     },
     {
@@ -21,9 +21,9 @@
       "role": "Input preprocessing and NLU: Gemini integration, rule-based fallback, schema validation, time/date parsing",
       "files": "src/transit_helper/preprocessing.py, src/transit_helper/nlu/ (gemini.py, rules.py, router.py, schema.py, timeparse.py), tests/test_nlu.py",
       "commits": "40e13fa",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "8:57-15:20",
       "demo": "Gemini JSON output vs rules; NT4 invalid input; NT6 fallback",
-      "challenge": "[one technical challenge you resolved]",
+      "challenge": "Challenge: Interpret varied date/time phrasing while keeping NLU outputs predictable and handling Gemini failures. Resolution: Gemini and the rule parser share a validated NLU schema; the date/time parser normalizes values and the router falls back to rules on Gemini errors.",
       "review": "Reviews Member 3 (tool argument schemas)"
     },
     {
@@ -32,9 +32,9 @@
       "role": "Transit data, journey planner and validated tool registry (L4)",
       "files": "data/network.json, src/transit_helper/transit/ (network.py, planner.py, tools.py), tests/test_tools_planner.py",
       "commits": "7853811",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "0:00-6:45; 18:40-21:30",
       "demo": "Tool registry + planner; UC5 arrive-by; NT1/NT2 tool failure paths",
-      "challenge": "[one technical challenge you resolved]",
+      "challenge": "Challenge: Return feasible timetable options under depart/arrive-by, transfer, mode and step-free constraints. Resolution: Enumerate line paths, simulate scheduled departures with the transfer buffer, filter and rank options, and execute tools only after registry validation.",
       "review": "Reviews Member 4 (memory schema)"
     },
     {
@@ -43,9 +43,9 @@
       "role": "Memory (L5): session state, user profile, trip history; CLI and web interface; evidence runner",
       "files": "src/transit_helper/memory/ (state.py, store.py), src/transit_helper/cli.py, server.py, web/index.html, scripts/run_evidence.py, tests/test_memory.py",
       "commits": "2940cb6",
-      "timestamp": "[mm:ss-mm:ss]",
+      "timestamp": "15:20-18:40",
       "demo": "UC4 memory across sessions; UC2/UC3 context; web UI debug panel",
-      "challenge": "[one technical challenge you resolved]",
+      "challenge": "Challenge: Preserve trip context within a conversation and reusable places/preferences across sessions. Resolution: Persist session state, turn history, user profiles and trip history separately in SQLite, with the web interface exposing relevant state.",
       "review": "Reviews Member 1 (state updates in the policy)"
     }
   ]

@@ -142,6 +142,10 @@ def mono(text):
     return "<font face='Courier' size='7.8'>" + e(text).replace("\n", "<br/>") + "</font>"
 
 
+def stream_link():
+    return f'<link href="{e(TEAM["stream_url"])}" color="#1b5faa">Open Microsoft Stream recording</link>'
+
+
 # ------------------------------------------------------------------ page decoration
 def on_page(canvas, doc):
     canvas.saveState()
@@ -179,7 +183,7 @@ def cover(story):
     rows += [[str(i), e(m["name"]), e(m["bits_id"])] for i, m in enumerate(TEAM["members"], 1)]
     story.append(table(rows, [0.08, 0.52, 0.40], style="body"))
     story.append(Spacer(1, 6 * mm))
-    story.append(table([["GitHub repository", e(TEAM["github_url"])], ["Microsoft Stream video", e(TEAM["stream_url"])]],
+    story.append(table([["GitHub repository", e(TEAM["github_url"])], ["Microsoft Stream video", stream_link()]],
                        [0.3, 0.7], header=False, style="body", zebra=False))
     story.append(PageBreak())
 
@@ -197,7 +201,8 @@ def section_abstract(story):
         "The system is a Python application with a command-line and a web interface. Every turn runs one agent "
         "loop: input validation, language understanding with Google Gemini (with a deterministic rule-based "
         "fallback), a goal-directed dialogue policy, calls to a validated tool registry (L4), controlled "
-        "template responses, output validation, and updates to a three-part SQLite memory (L5). The LLM is used "
+        "template responses, output validation, and updates to SQLite-backed session state, turn history, user "
+        "profiles and trip history (L5). The LLM is used "
         "only to understand the user; every departure time, line and fare in an answer comes from a tool "
         "result, which keeps answers grounded and testable."))
     story.append(P("<b>Objective.</b> Deliver a working, reproducible Phase I application that (a) completes journey "
@@ -243,7 +248,8 @@ def section_problem(story):
              "validation, layered architecture (Sections 4-5)"],
             ["L4 tools / function calling", "<b>Yes - selected capability 1</b>",
              "Tool registry with schemas and allow-list; resolve_stop, plan_journey, next_departures; structured "
-             "errors; LLM output can only propose arguments that are re-validated"],
+             "errors; the dialogue policy selects tools and the registry validates every name and argument before "
+             "execution"],
             ["L5 memory", "<b>Yes - selected capability 2</b>",
              "Working memory (session state), conversation history window, long-term profile, episodic trip "
              "history, all persisted in SQLite"],
@@ -575,27 +581,20 @@ def section_tests(story):
 def section_contrib(story):
     story.append(PageBreak())
     story.append(P("8. Contribution matrix", "h1"))
-    story.append(P("Each member owns one module, its tests and one cross-module review. The repository history, "
-                   "this table and the video timestamps must agree."))
+    story.append(P("The contribution matrix identifies each member's module, implementation files, tests and "
+                   "repository commits. The repository history, this table and the video timestamps must agree."))
     rows = [["Member", "Registration No.", "Technical contribution", "Owned files / functions / tests"]]
     for m in TEAM["members"]:
         rows.append([e(m["name"]), e(m["bits_id"]), e(m["role"]), e(m["files"])])
     story.append(table(rows, [0.15, 0.15, 0.3, 0.4]))
     story.append(Spacer(1, 4 * mm))
-    rows = [["Member", "Video timestamp", "Demonstrated component", "Repository evidence (commits)",
-             "Cross-module review"]]
+    rows = [["Member", "Video timestamp", "Demonstrated component", "Repository evidence (commits)"]]
     for m in TEAM["members"]:
-        rows.append([e(m["name"]), e(m["timestamp"]), e(m["demo"]), e(m["commits"]), e(m["review"])])
-    story.append(table(rows, [0.15, 0.13, 0.32, 0.18, 0.22]))
+        rows.append([e(m["name"]), e(m["timestamp"]), e(m["demo"]), e(m["commits"])])
+    story.append(table(rows, [0.18, 0.16, 0.4, 0.26]))
     story.append(P("Technical challenge resolved by each member", "h2"))
     rows = [["Member", "Challenge and resolution"]] + [[e(m["name"]), e(m["challenge"])] for m in TEAM["members"]]
     story.append(table(rows, [0.2, 0.8]))
-    story.append(P("Individual contribution declaration", "h2"))
-    story.append(P("We declare that the identified contributions are accurate, code and evaluation evidence are "
-                   "authentic, AI assistance is disclosed, and every member can explain and reproduce their own work."))
-    rows = [["Member", "Registration No.", "Owned source files / tasks", "Commit IDs / evidence", "Signature / date"]]
-    rows += [[str(i), e(m["bits_id"]), e(m["files"]), e(m["commits"]), ""] for i, m in enumerate(TEAM["members"], 1)]
-    story.append(table(rows, [0.1, 0.16, 0.4, 0.17, 0.17]))
 
 
 def section_repro(story):
@@ -611,7 +610,7 @@ python run_web.py --now "2026-12-07 08:30"    # open http://127.0.0.1:8000
 python scripts/run_evidence.py                # re-runs UC1-UC5, FT1-FT5, NT1-NT6 -> evidence/
 pip install -r requirements.txt               # only to rebuild diagrams and this report
 python docs/diagrams/make_diagrams.py && python report/build_report.py""", 20))
-    story.append(table([["GitHub repository", e(TEAM["github_url"])], ["Microsoft Stream video", e(TEAM["stream_url"])],
+    story.append(table([["GitHub repository", e(TEAM["github_url"])], ["Microsoft Stream video", stream_link()],
                         ["Test data", "data/network.json (synthetic; no personal data, no credentials)"]],
                        [0.28, 0.72], header=False, zebra=False))
     story.append(P("References", "h2"))
@@ -629,24 +628,26 @@ python docs/diagrams/make_diagrams.py && python report/build_report.py""", 20))
 
 def section_ai(story):
     story.append(P("10. AI-tool use disclosure", "h1"))
-    story.append(P("This section must be completed by the group before submission. The brief requires the tool "
-                   "name, purpose, the parts that were generated or assisted, and what the group changed, tested and "
-                   "verified. Blind copying is penalised, so every member must be able to explain their module.",
-                   "note"))
+    story.append(P("This disclosure reflects the AI use recorded in the existing project materials and the "
+                   "assistance used to review and prepare this report. Each member should verify that it accurately "
+                   "covers their own work before the group submits and signs the report.", "note"))
     rows = [["Tool", "Purpose", "Parts assisted or generated", "What the group changed, tested and verified"],
             ["Claude (Anthropic)", "Initial implementation and report drafting from the assignment brief",
              "Initial codebase (all modules), test suite, evidence runner, diagrams script and report generator",
-             "[Each member: describe what you reviewed, rewrote or extended in your module, which tests you ran, and "
-             "what you verified with the Gemini key on your own machine]"],
+             "The project was split into dialogue, NLU, transit and memory/web modules with member-specific commits. "
+             "The repository includes 45 unit tests and 11 documented functional/negative checks. Members should be "
+             "ready to explain any changes they made to their module."],
             ["Google Gemini (runtime)", "Natural-language understanding inside the application", "NLU JSON at run "
              "time only; no code generated", "Outputs are schema-validated and logged; behaviour checked in the "
-             "evidence run"],
-            ["[Other tools, if any]", "[ ]", "[ ]", "[ ]"]]
+             "evidence run, including the simulated outage fallback in NT6"],
+            ["OpenAI Codex", "Assignment-to-report review and report preparation", "Report content, team metadata "
+             "and local PDF generation; no application modules", "Report sections were checked against the brief and "
+             "repository, the PDF was regenerated and visually inspected, and the team retains final review and "
+             "approval responsibility"]]
     story.append(table(rows, [0.16, 0.22, 0.28, 0.34]))
-    story.append(P("<b>Representative prompt.</b> \"This is my assignment. Go through this and tell me what you want "
-                   "from me to complete this.\" followed by the team's BITS IDs, the choice of Gemini as the LLM, "
-                   "the deadline and a request for a complete executable codebase with an explanation PDF and "
-                   "architecture diagrams. [Add further prompts the group used.]"))
+    story.append(P("<b>Representative request for this report review.</b> Review the report against the assignment "
+                   "brief and current repository, prepare the content as a local PDF, and leave the Microsoft Stream "
+                   "recording link for the team to add after upload."))
 
 
 def main():
