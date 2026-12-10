@@ -13,7 +13,8 @@
       "timestamp": "6:45-8:57",
       "demo": "Agent loop walkthrough; UC1 slot filling; NT3 out-of-scope",
       "challenge": "Challenge: Keep a trip coherent when origin, destination and follow-up details arrive over multiple turns. Resolution: The dialogue policy tracks missing slots and merges new information into DialogueState, asking for clarification when a stop is missing or ambiguous.",
-      "review": "Reviews Member 2 (NLU contract)"
+      "review": "Reviews Member 2 (NLU contract)",
+      "tests_done": "Done"
     },
     {
       "name": "Rishikesh K Nair",
@@ -24,7 +25,8 @@
       "timestamp": "8:57-15:20",
       "demo": "Gemini JSON output vs rules; NT4 invalid input; NT6 fallback",
       "challenge": "Challenge: Interpret varied date/time phrasing while keeping NLU outputs predictable and handling Gemini failures. Resolution: Gemini and the rule parser share a validated NLU schema; the date/time parser normalizes values and the router falls back to rules on Gemini errors.",
-      "review": "Reviews Member 3 (tool argument schemas)"
+      "review": "Reviews Member 3 (tool argument schemas)",
+      "tests_done": "Done"
     },
     {
       "name": "Gagandeep Singh Bhatia",
@@ -34,8 +36,9 @@
       "commits": "7853811",
       "timestamp": "0:00-6:45; 18:40-21:30",
       "demo": "Tool registry + planner; UC5 arrive-by; NT1/NT2 tool failure paths",
-      "challenge": "Challenge: Return feasible timetable options under depart/arrive-by, transfer, mode and step-free constraints. Resolution: Enumerate line paths, simulate scheduled departures with the transfer buffer, filter and rank options, and execute tools only after registry validation.",
-      "review": "Reviews Member 4 (memory schema)"
+      "challenge": "Challenge: For an arrive-by request such as reaching Airport by 09:30, find the latest feasible first departure while preserving scheduled connections. Resolution: JourneyPlanner.latest_for_arrival checks first-leg departures from latest to earliest, simulates each full path with the 4-minute transfer buffer, and returns a journey only if it reaches the destination by the deadline; UC5/FT5 exercise this behavior.",
+      "review": "Reviews Member 4 (memory schema)",
+      "tests_done": "Done"
     },
     {
       "name": "Manduru Sujitha Sree",
@@ -46,7 +49,8 @@
       "timestamp": "15:20-18:40",
       "demo": "UC4 memory across sessions; UC2/UC3 context; web UI debug panel",
       "challenge": "Challenge: Preserve trip context within a conversation and reusable places/preferences across sessions. Resolution: Persist session state, turn history, user profiles and trip history separately in SQLite, with the web interface exposing relevant state.",
-      "review": "Reviews Member 1 (state updates in the policy)"
+      "review": "Reviews Member 1 (state updates in the policy)",
+      "tests_done": "Done"
     }
   ]
 }

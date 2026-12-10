@@ -3,7 +3,7 @@
 - **Type:** functional
 - **Expected:** Follow-ups keep AIR->HOS; time becomes 18:00, date becomes Sunday 2026-12-13, preference becomes fewest_transfers
 - **Result:** PASS
-- **NLU engine:** gemini
+- **NLU engine:** rules
 
 **[session A] User:** From Airport to City Hospital
 
@@ -18,7 +18,7 @@ Option 2: 08:34 -> 09:15 (41 min, 1 change, Rs 25)
 Say 'option 2' for step-by-step details, or change the time, day, mode or preference.
 Note: timetables and fares are synthetic demo data for Sahyadri City.
 ```
-- intent: `plan_trip`  |  understood by: `gemini`  |  latency: 992.9 ms
+- intent: `plan_trip`  |  understood by: `rules`  |  latency: 0.4 ms
 - tool calls: `resolve_stop({"query": "Airport"})` -> ok; `resolve_stop({"query": "City Hospital"})` -> ok; `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-07", "time": "08:30", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
 - memory events: none
 
@@ -34,7 +34,7 @@ Option 2: 18:02 -> 18:45 (43 min, 1 change, Rs 25)
   - change, 18:37 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (18:45)
 Say 'option 2' for step-by-step details, or change the time, day, mode or preference.
 ```
-- intent: `modify_trip`  |  understood by: `gemini`  |  latency: 1156.5 ms
+- intent: `modify_trip`  |  understood by: `rules`  |  latency: 0.4 ms
 - tool calls: `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-07", "time": "18:00", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
 - memory events: modified the current trip using conversation state
 
@@ -50,7 +50,7 @@ Option 2: 18:00 -> 18:45 (45 min, 1 change, Rs 25)
   - change, 18:37 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (18:45)
 Say 'option 2' for step-by-step details, or change the time, day, mode or preference.
 ```
-- intent: `modify_trip`  |  understood by: `gemini`  |  latency: 855.4 ms
+- intent: `modify_trip`  |  understood by: `rules`  |  latency: 0.4 ms
 - tool calls: `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-13", "time": "18:00", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
 - memory events: modified the current trip using conversation state
 
@@ -66,7 +66,7 @@ Option 2: 18:00 -> 18:45 (45 min, 1 change, Rs 25)
   - change, 18:37 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (18:45)
 Say 'option 2' for step-by-step details, or change the time, day, mode or preference.
 ```
-- intent: `modify_trip`  |  understood by: `gemini`  |  latency: 1154.1 ms
+- intent: `modify_trip`  |  understood by: `rules`  |  latency: 0.5 ms
 - tool calls: `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-13", "time": "18:00", "time_type": "depart", "preference": "fewest_transfers", "modes": ["bus", "metro"], "accessible": false})` -> ok
 - memory events: modified the current trip using conversation state
 
@@ -81,6 +81,6 @@ Option 1 step by step:
   18:25  Get off at City Hospital after 1 stop. Fare Rs 12.
 Total: 25 min, Rs 28.
 ```
-- intent: `select_option`  |  understood by: `gemini`  |  latency: 1181.8 ms
+- intent: `select_option`  |  understood by: `rules`  |  latency: 0.2 ms
 - tool calls: none
 - memory events: none

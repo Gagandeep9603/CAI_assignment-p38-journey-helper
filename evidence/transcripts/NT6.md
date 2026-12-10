@@ -14,6 +14,6 @@ Option 1: 08:34 -> 08:59 (25 min, direct, Rs 22)
 Say 'option 1' for step-by-step details, or change the time, day, mode or preference.
 Note: timetables and fares are synthetic demo data for Sahyadri City.
 ```
-- intent: `plan_trip`  |  understood by: `rules_fallback`  |  latency: 1.1 ms
+- intent: `plan_trip`  |  understood by: `rules_fallback`  |  latency: 0.3 ms
 - tool calls: `resolve_stop({"query": "Airport"})` -> ok; `resolve_stop({"query": "Stadium"})` -> ok; `plan_journey({"origin_id": "AIR", "destination_id": "STA", "date": "2026-12-07", "time": "08:30", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
 - memory events: none

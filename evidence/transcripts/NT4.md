@@ -10,7 +10,7 @@
 ```
 Your message was empty. Where would you like to go?
 ```
-- intent: `invalid_input`  |  understood by: `preprocessing`  |  latency: 0.3 ms
+- intent: `invalid_input`  |  understood by: `preprocessing`  |  latency: 0.0 ms
 - tool calls: none
 - memory events: none
 
@@ -19,6 +19,6 @@ Your message was empty. Where would you like to go?
 ```
 That message is too long (over 500 characters). Please keep it short, for example 'From Airport to Stadium at 9 am'.
 ```
-- intent: `invalid_input`  |  understood by: `preprocessing`  |  latency: 0.5 ms
+- intent: `invalid_input`  |  understood by: `preprocessing`  |  latency: 0.0 ms
 - tool calls: none
 - memory events: none

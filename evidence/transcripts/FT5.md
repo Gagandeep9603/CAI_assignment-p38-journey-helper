@@ -3,7 +3,7 @@
 - **Type:** functional
 - **Expected:** plan_journey called with time_type=arrive, date 2026-12-08, modes=[metro]; every option arrives by 09:30
 - **Result:** PASS
-- **NLU engine:** gemini
+- **NLU engine:** rules
 
 **[session A] User:** I must reach Airport by 9:30 am tomorrow from University Gate, metro only
 
@@ -15,7 +15,7 @@ Option 1: 08:54 -> 09:23 (29 min, 1 change, Rs 30)
 Say 'option 1' for step-by-step details, or change the time, day, mode or preference.
 Note: timetables and fares are synthetic demo data for Sahyadri City.
 ```
-- intent: `plan_trip`  |  understood by: `gemini`  |  latency: 1000.2 ms
+- intent: `plan_trip`  |  understood by: `rules`  |  latency: 0.4 ms
 - tool calls: `resolve_stop({"query": "University Gate"})` -> ok; `resolve_stop({"query": "Airport"})` -> ok; `plan_journey({"origin_id": "UNI", "destination_id": "AIR", "date": "2026-12-08", "time": "09:30", "time_type": "arrive", "preference": "fastest", "modes": ["metro"], "accessible": false})` -> ok
 - memory events: none
 
@@ -30,6 +30,6 @@ Option 1 step by step:
   09:23  Get off at Airport after 3 stops. Fare Rs 16.
 Total: 29 min, Rs 30.
 ```
-- intent: `select_option`  |  understood by: `gemini`  |  latency: 1165.2 ms
+- intent: `select_option`  |  understood by: `rules`  |  latency: 0.1 ms
 - tool calls: none
 - memory events: none

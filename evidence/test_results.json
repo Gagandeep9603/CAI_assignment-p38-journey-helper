@@ -1,9 +1,9 @@
 {
   "run": {
-    "executed_at": "2026-12-01T11:55:25",
+    "executed_at": "2026-12-10T22:58:25",
     "fixed_clock": "Monday 2026-12-07 08:30",
-    "nlu_engine": "gemini+rules-fallback",
-    "python": "3.12.16"
+    "nlu_engine": "rules",
+    "python": "3.13.2"
   },
   "tests": [
     {
@@ -16,11 +16,10 @@
       "actual": "Journeys from Airport to City Hospital on Monday 07 Dec, leaving after 08:30 (fastest first):\nOption 1: 08:34 -> 09:00 (26 min, 1 change, Rs 28)\n  - 08:34 Metro Red Line from Airport towards Stadium, 3 stops -> Central Station (08:48)\n  - change, 08:56 Metro Blue Line from Central Station towards Harbour, 1 stop -> City Hospital (09:00)\nOption 2: 08:34 -> 09:15 (41 min, 1 change, Rs 25)\n  - 08:34 Metro Red Line from Airport towards Stadium, 4 stops -> Old Market (08:51)\n  - change, 09:07 Bus 10 from Old Market towards Hill Top, 1 stop -> City Hospital (09:15)\nSay 'option 2' for step-by-step details, or change the time, day, mode or preference.\nNote: timetables and fares are synthetic demo data for Sahyadri City.",
       "actual_intents": [
         "plan_trip",
-        "modify_trip"
+        "provide_info"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
-        "resolve_stop",
         "resolve_stop",
         "resolve_stop",
         "plan_journey"
@@ -44,7 +43,7 @@
         "modify_trip",
         "select_option"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop",
         "resolve_stop",
@@ -64,13 +63,13 @@
       "capability": "L4 next_departures + L5 follow-up",
       "input": "When is the next metro from Central Station? | after that? | only blue line",
       "expected": "Second list starts after the last time of the first list; third list contains only BLUE",
-      "actual": "Next departures (Metro Blue Line) from Central Station after 08:42 on Monday 07 Dec:\n  - 08:42  Metro Blue Line towards Harbour\n  - 08:48  Metro Blue Line towards University Gate\n  - 08:49  Metro Blue Line towards Harbour\nSay 'after that?' for later departures.",
+      "actual": "Next departures (Metro Blue Line) from Central Station after 08:30 on Monday 07 Dec:\n  - 08:34  Metro Blue Line towards University Gate\n  - 08:35  Metro Blue Line towards Harbour\n  - 08:41  Metro Blue Line towards University Gate\nSay 'after that?' for later departures.",
       "actual_intents": [
         "next_departures",
         "next_departures",
         "next_departures"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop",
         "next_departures",
@@ -88,20 +87,19 @@
       "capability": "L5 long-term profile memory",
       "input": "save Green Park as my home | I use a wheelchair, always step-free please | hello | take me to Tech Park | from home | what do you remember about me?",
       "expected": "In a NEW session 'from home' resolves to Green Park and the plan is step-free (accessible=true)",
-      "actual": "Here's what I remember about you:\n- Saved places: home = Green Park\n- Standing preferences: step-free routes only\n- Last planned trip: Green Park to Tech Park (2 trip(s) planned so far)",
+      "actual": "Here's what I remember about you:\n- Saved places: home = Green Park\n- Standing preferences: step-free routes only\n- Last planned trip: Green Park to Tech Park (1 trip(s) planned so far)",
       "actual_intents": [
         "save_place",
         "set_preference",
         "greeting",
         "plan_trip",
-        "modify_trip",
+        "plan_trip",
         "recall_memory"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop",
         "resolve_stop",
-        "plan_journey",
         "plan_journey"
       ],
       "result": "PASS",
@@ -120,7 +118,7 @@
         "plan_trip",
         "select_option"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop",
         "resolve_stop",
@@ -141,7 +139,7 @@
       "actual_intents": [
         "plan_trip"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop"
       ],
@@ -160,7 +158,7 @@
       "actual_intents": [
         "plan_trip"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop",
         "resolve_stop",
@@ -181,7 +179,7 @@
       "actual_intents": [
         "out_of_scope"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [],
       "result": "PASS",
       "check_error": null,
@@ -217,7 +215,7 @@
         "plan_trip",
         "provide_info"
       ],
-      "nlu_source": "gemini",
+      "nlu_source": "rules",
       "tools": [
         "resolve_stop",
         "resolve_stop",

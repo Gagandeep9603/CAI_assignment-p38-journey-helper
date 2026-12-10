@@ -3,14 +3,14 @@
 - **Type:** functional
 - **Expected:** Turn 1 asks for the origin (pending_slot=origin); turn 2 calls plan_journey AIR->HOS and shows at least one option
 - **Result:** PASS
-- **NLU engine:** gemini
+- **NLU engine:** rules
 
 **[session A] User:** I need to get to City Hospital
 
 ```
 Where are you starting from?
 ```
-- intent: `plan_trip`  |  understood by: `gemini`  |  latency: 972.5 ms
+- intent: `plan_trip`  |  understood by: `rules`  |  latency: 0.2 ms
 - tool calls: `resolve_stop({"query": "City Hospital"})` -> ok
 - memory events: none
 
@@ -27,6 +27,6 @@ Option 2: 08:34 -> 09:15 (41 min, 1 change, Rs 25)
 Say 'option 2' for step-by-step details, or change the time, day, mode or preference.
 Note: timetables and fares are synthetic demo data for Sahyadri City.
 ```
-- intent: `modify_trip`  |  understood by: `gemini`  |  latency: 847.3 ms
-- tool calls: `resolve_stop({"query": "Airport"})` -> ok; `resolve_stop({"query": "City Hospital"})` -> ok; `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-07", "time": "08:30", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
-- memory events: modified the current trip using conversation state
+- intent: `provide_info`  |  understood by: `rules`  |  latency: 0.4 ms
+- tool calls: `resolve_stop({"query": "Airport"})` -> ok; `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-07", "time": "08:30", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
+- memory events: none

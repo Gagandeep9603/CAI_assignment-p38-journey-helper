@@ -2,7 +2,7 @@
 
 - **Goal:** Plan a journey when the user gives the destination first and the origin later
 - **Lessons:** L1-L3, L4, L5
-- **NLU engine:** gemini+rules-fallback
+- **NLU engine:** rules
 - **Clock:** Monday 2026-12-07 08:30
 
 **[session A] User:** I need to get to City Hospital
@@ -10,7 +10,7 @@
 ```
 Where are you starting from?
 ```
-- intent: `plan_trip`  |  understood by: `gemini`  |  latency: 995.4 ms
+- intent: `plan_trip`  |  understood by: `rules`  |  latency: 2.5 ms
 - tool calls: `resolve_stop({"query": "City Hospital"})` -> ok
 - memory events: none
 
@@ -27,6 +27,6 @@ Option 2: 08:34 -> 09:15 (41 min, 1 change, Rs 25)
 Say 'option 2' for step-by-step details, or change the time, day, mode or preference.
 Note: timetables and fares are synthetic demo data for Sahyadri City.
 ```
-- intent: `modify_trip`  |  understood by: `gemini`  |  latency: 1170.2 ms
+- intent: `provide_info`  |  understood by: `rules`  |  latency: 0.5 ms
 - tool calls: `resolve_stop({"query": "Airport"})` -> ok; `plan_journey({"origin_id": "AIR", "destination_id": "HOS", "date": "2026-12-07", "time": "08:30", "time_type": "depart", "preference": "fastest", "modes": ["bus", "metro"], "accessible": false})` -> ok
-- memory events: modified the current trip using conversation state
+- memory events: none
