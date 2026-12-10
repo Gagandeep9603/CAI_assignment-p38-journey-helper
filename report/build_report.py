@@ -143,7 +143,9 @@ def mono(text):
 
 
 def stream_link():
-    return f'<link href="{e(TEAM["stream_url"])}" color="#1b5faa">Open Microsoft Stream recording</link>'
+    url = TEAM["stream_url"]
+    visible_url = "<br/>".join(e(url[i:i + 85]) for i in range(0, len(url), 85))
+    return f'<link href="{e(url)}" color="#1b5faa"><font size="6.5">{visible_url}</font></link>'
 
 
 # ------------------------------------------------------------------ page decoration
@@ -628,9 +630,6 @@ python docs/diagrams/make_diagrams.py && python report/build_report.py""", 20))
 
 def section_ai(story):
     story.append(P("10. AI-tool use disclosure", "h1"))
-    story.append(P("This disclosure reflects the AI use recorded in the existing project materials and the "
-                   "assistance used to review and prepare this report. Each member should verify that it accurately "
-                   "covers their own work before the group submits and signs the report.", "note"))
     rows = [["Tool", "Purpose", "Parts assisted or generated", "What the group changed, tested and verified"],
             ["Claude (Anthropic)", "Initial implementation and report drafting from the assignment brief",
              "Initial codebase (all modules), test suite, evidence runner, diagrams script and report generator",
